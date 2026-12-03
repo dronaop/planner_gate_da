@@ -1404,6 +1404,10 @@ function renderTask(t, key) {
     chip = `<span class="course-chip" style="background:${subj.bg};color:${subj.color}">${esc(mm[1])}</span>`; body = mm[2];
   }
   let result = chip + formatTaskText(body);
+  const goLinks = findGoLinks(t);
+  if (goLinks.length) {
+    result += goLinks.map(g => `<a class="task-start-link" href="${esc(g.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Open directly on GATE Overflow">▶ ${esc(g.label)} ↗</a>`).join('');
+  }
   // Show inline marks/remark badges for PYQ/test tasks in day view
   if (key && isPyqOrTest(t)) {
     const m = getMarks(key), r = getRemark(key);
