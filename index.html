@@ -2544,6 +2544,65 @@ function confetti() {
   }
 }
 
+const IISC_QUOTES = [
+  'One step closer to IISc Bengaluru 🏛️',
+  'Every ticked block = permanent marks locked in.',
+  'Top-100 ranks are built in sessions just like this.',
+  'Momentum beats perfection — keep stacking!',
+  'Consistency right now is your unfair advantage.',
+  'Another concept mastered. Keep moving forward 🔥',
+  'Future IISc self will thank you for showing up today.'
+];
+
+function playTickChime() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime;
+    [[587.33, 0, 0.10], [880, 0.06, 0.16]].forEach(([freq, delay, dur]) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + delay);
+      gain.gain.setValueAtTime(0.08, now + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now + delay); osc.stop(now + delay + dur);
+    });
+  } catch {}
+}
+
+function celebrateTick(k, di, beforePct) {
+  playTickChime();
+  if (!REDUCED) {
+    const el = document.querySelector(`label[for="cb_${k}"], label[for="pyq_cb_${k}"]`);
+    const rect = el ? el.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 18, height: 18 };
+    const ox = rect.left + rect.width / 2, oy = rect.top + rect.height / 2;
+    const icons = ['✨', '🔥', '⚡', '🎯', '🏛️'];
+    for (let i = 0; i < 5; i++) {
+      const p = document.createElement('div');
+      p.className = 'floating-particle';
+      p.textContent = icons[i % icons.length];
+      p.style.left = `${ox}px`;
+      p.style.top = `${oy}px`;
+      p.style.fontSize = '0.95rem';
+      p.style.setProperty('--tx', `${(Math.random() - 0.5) * 76}px`);
+      p.style.setProperty('--ty', `${-(Math.random() * 32 + 24)}px`);
+      p.style.setProperty('--ty2', `${-(Math.random() * 44 + 54)}px`);
+      p.style.setProperty('--tr', `${(Math.random() - 0.5) * 40}deg`);
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 1100);
+    }
+  }
+  const tasks = dayTasks(di), done = tasks.filter(isDone).length, pct = dayPct(di);
+  if (pct === 100) return; // celebrateIfDone handles 100%
+  const tText = plainTask(k);
+  let msg;
+  if (beforePct < 50 && pct >= 50) msg = `🔥 Halfway through ${dayTag(di)} (${done}/${tasks.length}) — keep rolling!`;
+  else if (beforePct < 75 && pct >= 75) msg = `🚀 75%+ of ${dayTag(di)} done (${done}/${tasks.length}) — finish strong!`;
+  else if (isPyqOrTest(tText)) msg = `⚡ Test/PYQ done (${done}/${tasks.length}) · Review mistakes for +marks!`;
+  else msg = `✅ ${done}/${tasks.length} (${pct}%) · Overall ${overallPct()}% — ${IISC_QUOTES[Math.floor(Math.random() * IISC_QUOTES.length)]}`;
+  toast(msg, 'good');
+}
+
 function celebrateIfDone(i, before) {
   if (before === 100 || dayPct(i) !== 100) return;
   confetti();
@@ -3038,6 +3097,7 @@ function toggleTask(k) {
   lastToggled = v ? k : null;
   renderMain(); renderTabs();
   lastToggled = null;
+  if (v) celebrateTick(k, di, before);
   celebrateIfDone(di, before);
   queueSave();
 }
