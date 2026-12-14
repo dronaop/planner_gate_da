@@ -22,3 +22,6 @@ skills-lock.json
 
 # OS files
 .DS_Store
+
+# Downloaded lecture notes (kept local)
+notes/
