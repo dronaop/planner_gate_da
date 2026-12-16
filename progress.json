@@ -204,11 +204,13 @@
   },
   "marks": {
     "m_133_11": "2.67/20 (13.4%)",
-    "m_21_3": "9.00/22 (40.9%)"
+    "m_21_3": "9.00/22 (40.9%)",
+    "e_69_10": "5.67/20 (28.3%)"
   },
   "remarks": {
     "m_133_11": "https://gateoverflow.in/exam/1166",
-    "m_21_3": "https://gateoverflow.in/quiz/results.php"
+    "m_21_3": "https://gateoverflow.in/quiz/results.php",
+    "e_69_10": "https://gateoverflow.in/exam/1200"
   },
   "actions": {
     "m_21_3": [
@@ -304,7 +306,63 @@
         "tag": "concept",
         "done": false
       }
+    ],
+    "e_69_10": [
+      {
+        "id": "act_svm8_q1",
+        "text": "Q1 (Soft-margin SVM vs Logistic Loss): Soft-margin SVM minimizes Hinge loss max(0, 1 - y_i(w^T x_i)), NEVER logistic loss! Also soft-margin always has a feasible solution even on non-separable data, and ξ_i can exceed 1 for misclassified points.",
+        "tag": "msq",
+        "done": false
+      },
+      {
+        "id": "act_svm8_q2",
+        "text": "Q2 (Point-to-hyperplane distance): Distance = |w^T x| / ||w||. For w=(4,0,-3), x=(-1,3,2): |w^T x| = 10 and ||w|| = 5 ⇒ distance = 10/5 = 2 (you entered ||w||=5 instead of dividing!).",
+        "tag": "silly",
+        "done": false
+      },
+      {
+        "id": "act_svm8_q4",
+        "text": "Q4 (1D Hard-margin SVM, 11m17s!): For x=-1 (-1) and x=1,3 (+1), midpoint is x=0 ⇒ b=0, and gutters at ±1 give w(1)+0=1 ⇒ w=1, b=0. Never spend 11m on a 1D geometry problem!",
+        "tag": "time",
+        "done": false
+      },
+      {
+        "id": "act_svm8_q5",
+        "text": "Q5 (Unregularized Logistic Regression on separable data): Without regularization on linearly separable data, MLE pushes ||w|| → ∞ to drive sigmoid probabilities to 0 and 1 (here w → ∞, b = 0).",
+        "tag": "concept",
+        "done": false
+      },
+      {
+        "id": "act_svm8_q7",
+        "text": "Q7 (Hard-margin SVM objective): Minimizes ||w|| (NOT including bias b) to maximize distance to the closest training point. It does NOT minimize mean-squared distance.",
+        "tag": "msq",
+        "done": false
+      },
+      {
+        "id": "act_svm8_q11",
+        "text": "Q11 (What shrinks margin 1/||w||): Increasing C in soft-margin (penalizes slack more) OR adding a hard-margin point inside the current margin both shrink the margin.",
+        "tag": "concept",
+        "done": false
+      },
+      {
+        "id": "act_svm8_q12",
+        "text": "Q12 (Geometry shortcut for 3 SVs): Positive SVs (1,0) and (2,1) define y = x - 1; parallel line through negative SV (2,2) is y = x. Midline is y = x - 1/2 (solvable in 20s!).",
+        "tag": "time",
+        "done": false
+      },
+      {
+        "id": "act_svm8_q13",
+        "text": "Q13 (MSQ reading): Missed ticking A (point outside margin on correct side has ξ_i = 0). Check every option in MSQs independently!",
+        "tag": "msq",
+        "done": false
+      },
+      {
+        "id": "act_svm8_q15",
+        "text": "Q15 (Asymmetric C+ vs C-): Increasing C+ makes positive errors MORE expensive, so the boundary pushes away from positive points — i.e., shifts toward the NEGATIVE class.",
+        "tag": "concept",
+        "done": false
+      }
     ]
   },
-  "updatedAt": 1797423415746
+  "updatedAt": 1797430342613
 }
