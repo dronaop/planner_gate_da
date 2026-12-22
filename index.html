@@ -3216,7 +3216,9 @@ let sessionCombo = 0;
 const RANKS = [
   [0, 'Syllabus Seeker'], [500, 'Gradient Walker'], [1200, 'Eigenvalue Scout'],
   [2200, 'Margin Striker'], [3500, 'Bayesian Tactician'], [5000, 'Subspace Knight'],
-  [7000, 'Top-100 Contender'], [9500, 'IISc Challenger'], [12500, 'AIR-50 Hunter'], [16000, 'GATE DA Legend']
+  [7000, 'Top-100 Contender'], [9500, 'IISc Challenger'], [12500, 'AIR-50 Hunter'],
+  [16000, 'Kernel Sovereign'], [19500, 'Tensor Warlord'], [23000, 'All-India Vanguard'],
+  [26500, 'IISc Ascendant'], [29500, 'AIR-10 Titan'], [32500, 'GATE DA Legend']
 ];
 function taskXP(t) {
   if (/^🎯 MOCK|^AIMT|All India Mock/i.test(t)) return 150;
@@ -3247,15 +3249,37 @@ function computeGameStats() {
   const curMin = RANKS[lvlIdx][0], nextMin = RANKS[lvlIdx + 1] ? RANKS[lvlIdx + 1][0] : curMin + 2000;
   const lvlPct = Math.min(100, Math.round(((xp - curMin) / (nextMin - curMin)) * 100));
   const op = overallPct();
+  const lvl = lvlIdx + 1;
+  const st = streakInfo();
+  const sPct = (k) => subjTotal[k] ? Math.round(((subjDone[k] || 0) / subjTotal[k]) * 100) : 0;
   const rewards = [
+    { id: 'r_lv5', icon: '🎖️', name: 'Tactician (Lv 5)', desc: 'Reach Level 5 · 3,500+ XP', unlocked: lvl >= 5 },
+    { id: 'r_lv7', icon: '⚔️', name: 'Top-100 Contender (Lv 7)', desc: 'Reach Level 7 · 7,000+ XP', unlocked: lvl >= 7 },
+    { id: 'r_lv10', icon: '🛡️', name: 'Kernel Sovereign (Lv 10)', desc: 'Reach Level 10 · 16,000+ XP', unlocked: lvl >= 10 },
+    { id: 'r_lv12', icon: '🔥', name: 'All-India Vanguard (Lv 12)', desc: 'Reach Level 12 · 23,000+ XP', unlocked: lvl >= 12 },
+    { id: 'r_lv15', icon: '👑', name: 'GATE DA Legend (Lv 15)', desc: 'Reach max Level 15 · 32,500+ XP', unlocked: lvl >= 15 },
     { id: 'r_100', icon: '🥉', name: 'Century Club', desc: 'Complete 100 tasks', unlocked: doneTicks >= 100 },
     { id: 'r_200', icon: '🥈', name: 'Double Century', desc: 'Complete 200 tasks', unlocked: doneTicks >= 200 },
     { id: 'r_250', icon: '🥇', name: 'Quarter-K Grinder', desc: 'Complete 250 tasks', unlocked: doneTicks >= 250 },
     { id: 'r_350', icon: '💎', name: '350 Elite', desc: 'Complete 350 tasks', unlocked: doneTicks >= 350 },
-    { id: 'r_day', icon: '🔥', name: 'Perfect Day', desc: 'Clear 100% of a study day (+50 XP bonus)', unlocked: fullDays >= 1 },
+    { id: 'r_500', icon: '🛡️', name: '500 Spartan', desc: 'Complete 500 tasks', unlocked: doneTicks >= 500 },
+    { id: 'r_750', icon: '👑', name: '750 Warlord', desc: 'Complete 750 tasks', unlocked: doneTicks >= 750 },
+    { id: 'r_day', icon: '🔥', name: 'Perfect Day', desc: 'Clear 100% of a study day (+50 XP)', unlocked: fullDays >= 1 },
+    { id: 'r_day10', icon: '🌋', name: '10-Day Siege', desc: 'Clear 100% of 10 study days', unlocked: fullDays >= 10 },
+    { id: 'r_day30', icon: '🏔️', name: '30-Day Legion', desc: 'Clear 100% of 30 study days', unlocked: fullDays >= 30 },
+    { id: 'r_str7', icon: '⚡', name: 'Unbroken Blade', desc: 'Reach a 7-day study streak', unlocked: st.best >= 7 },
+    { id: 'r_str14', icon: '🔱', name: 'Iron Will', desc: 'Reach a 14-day study streak', unlocked: st.best >= 14 },
+    { id: 'r_prob', icon: '🎲', name: 'Probability Sage', desc: 'Reach 80% in Probability & Stats', unlocked: sPct('prob') >= 80 },
+    { id: 'r_la', icon: '📐', name: 'Linear Forge', desc: 'Reach 80% in Linear Algebra', unlocked: sPct('la') >= 80 },
+    { id: 'r_calc', icon: '📈', name: 'Calculus Master', desc: 'Reach 80% in Calculus & Opt', unlocked: sPct('calc') >= 80 },
+    { id: 'r_ml', icon: '🤖', name: 'ML Vanguard', desc: 'Reach 80% in Machine Learning', unlocked: sPct('ml') >= 80 },
+    { id: 'r_db', icon: '🗄️', name: 'DBMS Architect', desc: 'Reach 80% in DBMS & Warehousing', unlocked: sPct('db') >= 80 },
     { id: 'r_quiz', icon: '🎯', name: 'Quiz Warrior', desc: 'Log 3+ quiz/test scores in tracker', unlocked: marksCount >= 3 },
+    { id: 'r_quiz10', icon: '🏹', name: 'Test Veteran', desc: 'Log 10+ quiz/test scores in tracker', unlocked: marksCount >= 10 },
     { id: 'r_mock', icon: '⚔️', name: 'AIMT Brave', desc: 'Complete an AIMT / Full Mock', unlocked: mocksDone >= 1 },
-    { id: 'r_half', icon: '🏛️', name: 'Halfway to IISc', desc: 'Reach 50% overall planner progress', unlocked: op >= 50 }
+    { id: 'r_mock5', icon: '🐉', name: 'Mock Slayer', desc: 'Complete 5+ AIMTs / Full Mocks', unlocked: mocksDone >= 5 },
+    { id: 'r_half', icon: '🏛️', name: 'Halfway to IISc', desc: 'Reach 50% overall planner progress', unlocked: op >= 50 },
+    { id: 'r_boss', icon: '🔮', name: 'Final Boss Ready', desc: 'Reach 85% overall campaign mastery', unlocked: op >= 85 }
   ];
   return { xp, level: lvlIdx + 1, rank: RANKS[lvlIdx][1], nextMin, lvlPct, doneTicks, fullDays, rewards };
 }
