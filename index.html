@@ -639,6 +639,31 @@
     .hright .status { grid-column:1/-1; } .hright .xp-hud { grid-column:1/-1; justify-content:center; min-width:0; } .week-tabs { padding:3px 12px 0; } .main { padding:16px 12px 56px; } .today-page { padding:23px 18px 18px; }
     .ledger { grid-template-columns:repeat(2,1fr); row-gap:12px; } .ledger>div:nth-child(3) { border-left:0; padding-left:0; } .quest-board { padding:14px; } .heat-wrap,.roadmap-wrap { padding:15px 13px; } }
   @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  /* Campaign details and focus control */
+  .today-page { background-image:linear-gradient(90deg,rgba(27,33,29,.99) 0%,rgba(27,33,29,.94) 42%,rgba(27,33,29,.28) 100%),url('assets/mythic-horizon.svg'); background-repeat:no-repeat; background-position:center,right center; background-size:cover,min(72%,760px) auto; }
+  :root[data-theme="light"] .today-page { background-image:linear-gradient(90deg,rgba(246,243,235,.98) 0%,rgba(246,243,235,.92) 48%,rgba(246,243,235,.3) 100%),url('assets/mythic-horizon.svg'); }
+  .today-page::after { content:none; }
+  .focus-toggle { color:#d8b28d; border-color:rgba(213,139,82,.3); }
+  .focus-toggle[aria-pressed="true"] { color:#f1c89e; border-color:var(--done); background:rgba(213,139,82,.15); }
+  .quest-board { position:relative; overflow:hidden; }
+  .quest-board::before { content:''; position:absolute; left:0; top:54px; bottom:18px; width:2px; background:linear-gradient(transparent,var(--done),transparent); opacity:.65; }
+  .quest-card { position:relative; overflow:hidden; }
+  .quest-card::after { content:''; position:absolute; top:0; right:0; width:58px; height:58px; background:linear-gradient(135deg,transparent 49%,rgba(213,139,82,.045) 50%); pointer-events:none; }
+  .quest-done-btn,.btn,.nav-btn,.cheer-btn,.filter-chip,.wtab,.task-cb label { transition:transform .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease; }
+  .quest-done-btn:active,.btn:active,.nav-btn:active,.cheer-btn:active { transform:translateY(1px); }
+  .xp-hud:focus-visible,.quest-done-btn:focus-visible,.nav-btn:focus-visible { outline:2px solid #e3ad7b; outline-offset:3px; }
+  .focus-mode .week-tabs { display:none; }
+  .focus-mode .header-brand p { display:none; }
+  .focus-mode .hright .nav-btn:not(#focus-mode-btn):not([onclick="jumpToToday()"]),.focus-mode .hright .cheer-btn { display:none; }
+  .focus-mode .spotlight-card,.focus-mode .heat-wrap,.focus-mode .roadmap-wrap { display:none!important; }
+  .focus-mode .main { padding-top:18px; }
+  .focus-mode .today-page { padding-top:24px; padding-bottom:20px; }
+  @media(max-width:720px) {
+    .today-page { background-position:center,right center; background-size:cover,auto 100%; }
+    .quest-board::before { top:48px; bottom:14px; }
+    .focus-mode .hright { grid-template-columns:1fr 1fr; }
+  }
+  @media(prefers-reduced-motion:reduce) { .quest-card,.quest-done-btn,.btn,.nav-btn,.cheer-btn,.filter-chip,.wtab { transition:none; } }
 </style>
 </head>
 <body>
@@ -2726,6 +2751,17 @@ function toggleTheme() {
   lsSet('gate_theme', document.documentElement.dataset.theme);
 }
 
+function toggleFocusMode() {
+  const active = document.body.classList.toggle('focus-mode');
+  const button = document.getElementById('focus-mode-btn');
+  if (button) {
+    button.setAttribute('aria-pressed', String(active));
+    button.innerHTML = active ? '◉ Focus on' : '◉ Focus';
+    button.title = active ? 'Exit focus mode and show the full campaign dashboard' : 'Reduce dashboard distractions while keeping today and the next quests visible';
+  }
+  try { localStorage.setItem('gate_focus_mode', active ? '1' : '0'); } catch {}
+}
+
 // Swipe: weeks on the page, days inside the insights panel
 let touch0 = null;
 document.addEventListener('touchstart', e => {
@@ -2801,6 +2837,7 @@ function renderShell() {
         🔥 Cheer <span class="cheer-badge" id="cheer-badge">${cheerCount > 0 ? cheerCount : ''}</span>
       </button>
       <button class="nav-btn" onclick="jumpToToday()" title="Jump to today's schedule">Today</button>
+      <button class="nav-btn focus-toggle" id="focus-mode-btn" type="button" aria-pressed="false" onclick="toggleFocusMode()">◉ Focus</button>
       <button class="nav-btn" onclick="toggleWeekExpand()" title="Expand or collapse all days this week">Expand week</button>
       <button class="nav-btn" onclick="toggleTheme()" title="Switch between graph paper and blueprint">Paper / blueprint</button>
       <span id="status-slot"></span>
@@ -3465,6 +3502,7 @@ function autoOpenToday() {
 }
 
 renderShell();
+try { if (localStorage.getItem('gate_focus_mode') === '1') toggleFocusMode(); } catch {}
 autoOpenToday();
 startIntro();
 renderAll();
