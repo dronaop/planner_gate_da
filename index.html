@@ -34,6 +34,25 @@
     --bg: var(--paper); --surface: var(--sheet); --text: var(--ink); --text2: var(--ink-2); --text3: var(--ink-3);
     --accent: var(--done); --accent2: var(--done); --accent3: var(--red); --warn: var(--red);
   }
+  /* Ember campaign theme: dark volcanic slate, forged bronze, and flame accents. */
+  :root {
+    --paper: #171311;
+    --sheet: #211a16;
+    --grid: rgba(255, 145, 72, 0.045);
+    --rule: #49352b;
+    --ink: #f4e8dc;
+    --ink-2: #c4a995;
+    --ink-3: #917865;
+    --done: #ff6a2a;
+    --red: #ef3e32;
+    --margin: rgba(239, 62, 50, 0.28);
+    --hl: #ff9a3c;
+    --hl-ink: #21130d;
+    --shadow: 0 2px 0 rgba(0,0,0,.28), 0 12px 28px -14px rgba(0,0,0,.72);
+    --s-la: #e4a06a; --s-prob: #d58c55; --s-calc: #ff9a3c; --s-py: #e6bd62; --s-dsa: #c78766;
+    --s-ml: #ed7865; --s-ai: #d7a26c; --s-db: #8eaeaa; --s-apt: #d8bc71; --s-rev: #c4a995;
+  }
+  :root[data-theme="light"] { color-scheme: dark; }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
@@ -63,8 +82,20 @@
     background-color: var(--paper);
     background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 24px 24px;
+    background-image: radial-gradient(ellipse at 50% -20%, rgba(194, 66, 28, .18), transparent 58%), linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
+  .sheet, .today-page, .spotlight-card, .heat-wrap, .roadmap-wrap, .day-card, .modal, .side-panel { border-radius: 9px; }
+  .header { border-bottom: 1px solid var(--rule); }
+  .header-brand h1, .tp-date, .qb-head h3 { text-shadow: 0 0 24px rgba(255, 106, 42, .16); }
+  .today-page, .quest-board { background: linear-gradient(135deg, color-mix(in srgb, var(--sheet) 92%, #54200f), var(--sheet) 64%); }
+  .today-page { border-top: 2px solid var(--done); }
+  .tp-date .hl { background: linear-gradient(transparent 58%, rgba(255, 106, 42, .34) 58%, rgba(255, 106, 42, .34) 92%, transparent 92%); }
+  .quest-board { border-color: color-mix(in srgb, var(--done) 48%, var(--rule)); box-shadow: 0 8px 28px rgba(0,0,0,.28), inset 0 1px rgba(255,180,105,.08); }
+  .quest-card { background: linear-gradient(145deg, #2b211b, #1b1714); border-color: #62412f; transition: transform .16s, border-color .16s, box-shadow .16s; }
+  .quest-card:hover { transform: translateY(-2px); border-color: var(--done); box-shadow: 0 8px 22px rgba(0,0,0,.28); }
+  .quest-done-btn { background: linear-gradient(135deg, #ff7b32, #d83b27); box-shadow: 0 2px 10px rgba(239,62,50,.2); }
+  .xp-hud { background: linear-gradient(135deg, rgba(255,106,42,.2), rgba(239,62,50,.1)); }
   button { font: inherit; color: inherit; }
   :focus-visible { outline: 2px solid var(--done); outline-offset: 2px; }
   ::selection { background: var(--hl); color: var(--hl-ink); }
