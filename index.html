@@ -602,6 +602,8 @@
   .tp-cd-num { font-family: var(--font-display); font-size: 2.15rem; font-weight: 800; line-height: 1; color: var(--hl); text-shadow: 0 0 18px rgba(230,126,53,0.35); }
   .tp-cd-lbl { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); margin-top: 4px; }
   .tp-cd-sub { font-size: 0.7rem; color: var(--ink-3); margin-top: 2px; }
+  .tp-cd-bar { height: 5px; border-radius: 99px; background: var(--sheet-2); overflow: hidden; margin-top: 8px; }
+  .tp-cd-bar > div { height: 100%; background: linear-gradient(90deg, var(--red), var(--done), var(--hl)); border-radius: 99px; transition: width 0.5s ease; }
   .ledger { margin-top: 22px; border-color: rgba(255, 220, 175, 0.12); background: rgba(15, 18, 16, 0.42); backdrop-filter: blur(6px); border-radius: 9px; padding: 14px 16px; }
   :root[data-theme="light"] .ledger { background: rgba(247, 243, 234, 0.72); border-color: var(--rule); }
   .ledger dt { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.68rem; }
@@ -2436,7 +2438,7 @@ function setFilter(f) {
 }
 
 // ─── INSIGHTS, HEATMAP, MOTION ───────────────────────────────────────────
-const EXAM = new Date(2027, 1, 7);
+const EXAM = new Date(2027, 1, 14);
 const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KINDS = { lecture: ['🎬', 'Lectures'], pyq: ['🎯', 'PYQs'], quiz: ['📝', 'Quizzes'], test: ['🧪', 'Tests'], mock: ['🏁', 'Mocks'],
   notes: ['✍️', 'Notes'], revise: ['🔁', 'Revision'], apt: ['🧩', 'Aptitude'], buffer: ['⏸', 'Buffer'], other: ['•', 'Other'] };
@@ -2530,15 +2532,16 @@ function renderHero() {
         <h2 class="tp-date">${dateStr}</h2>
         <p class="tp-lede">${lede}</p>
       </div>
-      <div class="tp-countdown" title="${elapsed}% of the prep window has elapsed">
+      <div class="tp-countdown" title="${dte} days left until the Feb 14 Final Boss (${elapsed}% of prep window elapsed)">
         <div class="tp-cd-num">D-${dte}</div>
-        <div class="tp-cd-lbl">To GATE DA</div>
-        <div class="tp-cd-sub">${elapsed}% window elapsed</div>
+        <div class="tp-cd-lbl">⚔️ Final Boss · Feb 14</div>
+        <div class="tp-cd-sub">${dte} days left · ${elapsed}% elapsed</div>
+        <div class="tp-cd-bar"><div style="width:${Math.max(2, Math.min(100, Math.round((dte / Math.max(1, Math.round((EXAM - dayDate(0)) / 864e5))) * 100)))}%"></div></div>
       </div>
     </div>
     <dl class="ledger">
-      <div><dt>Days to the exam</dt><dd><span data-count="${dte}">${dte}</span></dd>
-        <div class="note">Sun 7 Feb is the earliest DA slot</div>
+      <div><dt>Final Boss (Feb 14)</dt><dd><span data-count="${dte}">${dte}</span><small>days</small></dd>
+        <div class="note">Sun 14 Feb 2027 — GATE DA Exam</div>
         <div class="meter" title="${elapsed}% of the prep window has passed"><div style="width:${elapsed}%"></div></div></div>
       <div><dt>Whole plan done</dt><dd><span data-count="${op}" data-suf="%">${op}%</span></dd>
         <div class="note">${totalDone} of ${totalTasks} tasks</div>
