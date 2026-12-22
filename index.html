@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GATE DA 2027 — Daily Planner</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23171b18'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40' fill='%23e67e35'>ᛟ</text></svg>">
 <script>try{var t=localStorage.getItem("gate_theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,7 +167,7 @@
   /* Today page (hero) */
   .today-page { padding: 26px 28px 22px; margin-bottom: 16px; position: relative; }
   .tp-kicker { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--ink-2); }
-  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: livePulse 1.8s infinite; }
+  .live-dot { width: 8px; height: 8px; flex-shrink: 0; display: inline-block; border-radius: 50%; background: var(--red); animation: livePulse 1.8s infinite; }
   .tp-date { font-family: var(--font-c); font-weight: 700; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1; letter-spacing: -0.02em; margin-top: 8px; }
   .tp-date .hl { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); padding: 0 2px; }
   .tp-lede { font-size: 1.02rem; color: var(--ink-2); margin-top: 10px; max-width: 64ch; }
@@ -3272,7 +3273,7 @@ function renderQuestCard(label, list, extraCls = '') {
       <div class="quest-title">${esc(cur.t)}</div>
       <div class="quest-meta">
         <span class="tag" style="background:${subj.bg};color:${subj.color}">${subj.icon} ${subj.name}</span>
-        <span>⏱ ~${fmtH(hrs)}</span>
+        <span>⏱ ${fmtH(hrs)}</span>
         ${isPracticeLecture(cur.t) ? '<span class="kind-chip kind-solve">⚡ Solve PDF · 1.5× stuck</span>' : ''}
         ${startBtn}
       </div>
