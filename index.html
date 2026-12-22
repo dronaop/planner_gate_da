@@ -517,6 +517,44 @@
   .confetti-piece { position: fixed; top: -14px; z-index: 400; pointer-events: none; border-radius: 1px; animation: fall var(--t) cubic-bezier(0.25, 0.4, 0.5, 1) forwards; }
   .floating-particle { position: fixed; pointer-events: none; z-index: 9999; font-size: 1.4rem; animation: floatUp 1.1s ease-out forwards; }
 
+  /* ── RPG HUD & Rewards Modal ── */
+  .xp-hud { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 11%, var(--sheet)); color: var(--ink); font-size: 0.74rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: transform .15s, border-color .15s; }
+  .xp-hud:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .xp-bar { width: 46px; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 14%, transparent); overflow: hidden; }
+  .xp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--done)); transition: width .3s ease; }
+  .xp-combo { font-family: var(--font-mono); font-size: 0.68rem; color: var(--done); }
+  .rewards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+  .reward-tile { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--ink) 3%, var(--sheet)); display: flex; gap: 10px; align-items: flex-start; opacity: 0.52; }
+  .reward-tile.unlocked { opacity: 1; border-color: color-mix(in srgb, var(--done) 55%, transparent); background: color-mix(in srgb, var(--done) 8%, var(--sheet)); }
+  .reward-icon { font-size: 1.35rem; line-height: 1; }
+  .reward-name { font-weight: 700; font-size: 0.84rem; color: var(--ink); }
+  .reward-desc { font-size: 0.74rem; color: var(--ink-2); margin-top: 2px; }
+
+  /* ── Active Queue Quest Board (Bigger Queue + Recall Notes) ── */
+  .quest-board { margin-bottom: 18px; padding: 16px 20px 18px; border-radius: 10px; border: 1.5px solid color-mix(in srgb, var(--accent) 38%, var(--rule)); background: var(--sheet); box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
+  .qb-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  .qb-head h3 { font-family: var(--font-c); font-size: 1.18rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 8px; }
+  .qb-sub { font-size: 0.78rem; color: var(--ink-2); }
+  .quest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .quest-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 14px 16px; border-radius: 9px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--ink) 2.5%, var(--sheet)); }
+  .quest-card.quest-test { grid-column: 1 / -1; border-color: color-mix(in srgb, var(--accent2, #d97706) 45%, var(--rule)); background: color-mix(in srgb, var(--accent2, #d97706) 6%, var(--sheet)); }
+  .quest-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .quest-track { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); }
+  .quest-xp { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: color-mix(in srgb, var(--done) 15%, transparent); color: var(--done); }
+  .quest-title { font-size: 1.06rem; font-weight: 700; line-height: 1.35; color: var(--ink); margin-top: 2px; }
+  .quest-meta { font-size: 0.76rem; color: var(--ink-2); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .quest-recall { padding: 8px 10px; border-radius: 6px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--sheet)); font-size: 0.78rem; line-height: 1.42; color: var(--ink); }
+  .quest-recall-hdr { font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); margin-bottom: 3px; }
+  .quest-recall ul { margin: 0; padding-left: 16px; }
+  .quest-recall li { margin: 2px 0; }
+  .quest-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .quest-done-btn { padding: 6px 12px; border-radius: 6px; border: 0; background: var(--done); color: #fff; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: opacity .15s, transform .1s; }
+  .quest-done-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .quest-upnext { font-size: 0.73rem; color: var(--ink-2); border-top: 1px dashed var(--rule); padding-top: 6px; }
+  .note-pill { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 1px 6px; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: color-mix(in srgb, var(--accent) 9%, transparent); color: var(--accent); font-size: 0.68rem; font-weight: 600; cursor: pointer; vertical-align: middle; }
+  .note-drawer { margin: 4px 0 6px 24px; padding: 7px 10px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--sheet)); border-radius: 4px; font-size: 0.78rem; line-height: 1.4; color: var(--ink); }
+  .note-drawer ul { margin: 2px 0 0; padding-left: 16px; }
+
   /* ── Small screens ── */
   @media (max-width: 720px) {
     body { font-size: 14px; }
@@ -563,6 +601,9 @@
     .pyq-kpi-bar { grid-template-columns: 1fr 1fr; }
     .pyq-controls { flex-direction: column; align-items: stretch; gap: 8px; }
     .pyq-filters-group { width: 100%; }
+    .quest-board { padding: 12px 14px 14px; }
+    .quest-grid, .rewards-grid { grid-template-columns: 1fr; }
+    .quest-title { font-size: 0.98rem; }
     .pyq-search { flex: 1; min-width: 120px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1277,9 +1318,14 @@ function gapRows(from, to) {
 }
 function taskRow(i, k, pre) {
   const sid = pre + k;
+  const txt = taskTextOf(k);
+  const sum = getLessonSummary(txt);
+  const nid = `note_${sid}`;
+  const noteBtn = sum ? `<button type="button" class="note-pill" onclick="event.stopPropagation();toggleNote('${nid}')" title="Quick concept recall notes">💡 Notes</button>` : '';
+  const noteBox = sum ? `<div class="note-drawer" id="${nid}" hidden><ul>${sum.map(b => `<li>${b}</li>`).join('')}</ul></div>` : '';
   return `<div class="task-item">
       <div class="task-cb">${checkbox(k, sid)}<label for="${sid}"></label></div>
-      <div class="task-text" onclick="document.getElementById('${sid}').click()">${timeChip(i, k)}${renderTask(taskTextOf(k), k)}</div>
+      <div class="task-text" onclick="document.getElementById('${sid}').click()">${timeChip(i, k)}${renderTask(txt, k)}${noteBtn}${noteBox}</div>
     </div>`;
 }
 // Rows for one session, with breaks in the gaps. The aptitude slot is drawn where the timeline put it.
@@ -2583,18 +2629,25 @@ function playTickChime() {
 
 function celebrateTick(k, di, beforePct) {
   playTickChime();
+  const prevStats = window._lastGameStats || computeGameStats();
+  sessionCombo = (sessionCombo || 0) + 1;
+  const newStats = computeGameStats();
+  window._lastGameStats = newStats;
+  updateXpHud();
+
   if (!REDUCED) {
     const el = document.querySelector(`label[for="cb_${k}"], label[for="pyq_cb_${k}"]`);
     const rect = el ? el.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 18, height: 18 };
     const ox = rect.left + rect.width / 2, oy = rect.top + rect.height / 2;
     const icons = ['✨', '🔥', '⚡', '🎯', '🏛️'];
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       const p = document.createElement('div');
       p.className = 'floating-particle';
-      p.textContent = icons[i % icons.length];
+      p.textContent = i === 0 ? `+${taskXP(plainTask(k))}XP` : icons[i % icons.length];
       p.style.left = `${ox}px`;
       p.style.top = `${oy}px`;
-      p.style.fontSize = '0.95rem';
+      p.style.fontSize = i === 0 ? '0.82rem' : '0.95rem';
+      p.style.fontWeight = '700';
       p.style.setProperty('--tx', `${(Math.random() - 0.5) * 76}px`);
       p.style.setProperty('--ty', `${-(Math.random() * 32 + 24)}px`);
       p.style.setProperty('--ty2', `${-(Math.random() * 44 + 54)}px`);
@@ -2603,14 +2656,29 @@ function celebrateTick(k, di, beforePct) {
       setTimeout(() => p.remove(), 1100);
     }
   }
+
+  // Check Level Up or Newly Unlocked Reward
+  if (newStats.level > prevStats.level) {
+    confetti();
+    toast(`🎖️ LEVEL UP! Lv ${newStats.level}: ${newStats.rank} (${newStats.xp.toLocaleString()} XP)`, 'good');
+  } else {
+    const prevUnlocked = new Set(prevStats.rewards.filter(r => r.unlocked).map(r => r.id));
+    const fresh = newStats.rewards.find(r => r.unlocked && !prevUnlocked.has(r.id));
+    if (fresh) {
+      confetti();
+      toast(`🏆 REWARD UNLOCKED: ${fresh.icon} ${fresh.name} — ${fresh.desc}`, 'good');
+    }
+  }
+
   const tasks = dayTasks(di), done = tasks.filter(isDone).length, pct = dayPct(di);
   if (pct === 100) return; // celebrateIfDone handles 100%
-  const tText = plainTask(k);
+  const tText = plainTask(k), xp = taskXP(tText);
+  const comboTxt = sessionCombo >= 2 ? ` · ${sessionCombo}× Combo!` : '';
   let msg;
-  if (beforePct < 50 && pct >= 50) msg = `🔥 Halfway through ${dayTag(di)} (${done}/${tasks.length}) — keep rolling!`;
-  else if (beforePct < 75 && pct >= 75) msg = `🚀 75%+ of ${dayTag(di)} done (${done}/${tasks.length}) — finish strong!`;
-  else if (isPyqOrTest(tText)) msg = `⚡ Test/PYQ done (${done}/${tasks.length}) · Review mistakes for +marks!`;
-  else msg = `✅ ${done}/${tasks.length} (${pct}%) · Overall ${overallPct()}% — ${IISC_QUOTES[Math.floor(Math.random() * IISC_QUOTES.length)]}`;
+  if (beforePct < 50 && pct >= 50) msg = `🔥 +${xp} XP · Halfway through ${dayTag(di)} (${done}/${tasks.length})${comboTxt}`;
+  else if (beforePct < 75 && pct >= 75) msg = `🚀 +${xp} XP · 75%+ of ${dayTag(di)} done (${done}/${tasks.length})${comboTxt}`;
+  else if (isPyqOrTest(tText)) msg = `⚡ +${xp} XP · Test/PYQ cleared (${done}/${tasks.length})${comboTxt}`;
+  else msg = `✅ +${xp} XP${comboTxt} · ${IISC_QUOTES[Math.floor(Math.random() * IISC_QUOTES.length)]}`;
   toast(msg, 'good');
 }
 
@@ -2656,6 +2724,8 @@ document.addEventListener('keydown', e => {
     else return;
     e.preventDefault(); return;
   }
+  const rm = document.getElementById('rewards-modal');
+  if (rm && !rm.hidden) { if (e.key === 'Escape') closeRewardsModal(); return; }
   const an = document.getElementById('analytics-modal');
   if (an && !an.hidden) { if (e.key === 'Escape') closeAnalytics(); return; }
   const pm = document.getElementById('pyq-tests-modal');
@@ -2689,6 +2759,11 @@ function renderShell() {
         <div class="obar"><div class="obar-fill" id="obar-fill"></div></div>
         <span class="opct" id="opct">0%</span>
       </div>
+      <button class="xp-hud" id="xp-hud" onclick="openRewardsModal()" title="View RPG Level, XP &amp; Rewards Vault">
+        <span id="xp-lvl">Lv 1</span>
+        <div class="xp-bar"><div class="xp-bar-fill" id="xp-fill" style="width:0%"></div></div>
+        <span class="xp-combo" id="xp-val">0 XP</span>
+      </button>
       <button class="nav-btn" onclick="openAnalytics()" title="View subject-wise progress breakdown">Analytics</button>
       <button class="nav-btn" onclick="openPyqTests()" title="View all PYQs & Tests Directory">🎯 PYQs & Tests</button>
       <button class="nav-btn" onclick="openActionItemsModal('all')" title="View Action Items & Test Error Log">⚡ Action Items</button>
@@ -2709,6 +2784,21 @@ function renderShell() {
 <div class="panel-back" id="panel-back" onclick="closeInsights()"></div>
 <aside class="side-panel" id="insights" aria-hidden="true" aria-label="Day insights"></aside>
 <div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- REWARDS & LEVEL MODAL -->
+<div class="modal-back" id="rewards-modal" hidden onclick="if(event.target===this)closeRewardsModal()">
+  <div class="modal" style="max-width:600px;max-height:86vh;overflow-y:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+      <h2>🏆 GATE DA Rank &amp; Rewards Vault</h2>
+      <button class="reset-btn" onclick="closeRewardsModal()">✕</button>
+    </div>
+    <p id="rewards-summary"></p>
+    <div class="rewards-grid" id="rewards-list"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn" onclick="closeRewardsModal()">Close</button>
+    </div>
+  </div>
+</div>
 
 <!-- ANALYTICS MODAL -->
 <div class="modal-back" id="analytics-modal" hidden onclick="if(event.target===this)closeAnalytics()">
@@ -2882,6 +2972,192 @@ function formatTaskText(t) {
   return s;
 }
 
+function toggleNote(id) {
+  const el = document.getElementById(id);
+  if (el) el.hidden = !el.hidden;
+}
+
+// ─── RPG XP, RANKS, REWARDS & LECTURE RECALL SUMMARIES ─────────────────
+let sessionCombo = 0;
+const RANKS = [
+  [0, 'Syllabus Seeker'], [500, 'Gradient Walker'], [1200, 'Eigenvalue Scout'],
+  [2200, 'Margin Striker'], [3500, 'Bayesian Tactician'], [5000, 'Subspace Knight'],
+  [7000, 'Top-100 Contender'], [9500, 'IISc Challenger'], [12500, 'AIR-50 Hunter'], [16000, 'GATE DA Legend']
+];
+function taskXP(t) {
+  if (/^🎯 MOCK|^AIMT|All India Mock/i.test(t)) return 150;
+  if (/^🎯|^📝/.test(t)) return 60;
+  if (isPracticeLecture(t)) return 40;
+  return 25;
+}
+function computeGameStats() {
+  let xp = 0, doneTicks = 0, fullDays = 0, mocksDone = 0;
+  const subjDone = {}, subjTotal = {};
+  for (let i = -PRE_DAYS.length; i < DAYS.length; i++) {
+    const ks = dayTasks(i);
+    if (ks.length && ks.every(isDone)) { xp += 50; fullDays++; }
+    ks.forEach(k => {
+      const txt = taskTextOf(k), s = TASK_SUBJ[k] || getDay(i).subject || 'rev';
+      subjTotal[s] = (subjTotal[s] || 0) + 1;
+      if (isDone(k)) {
+        doneTicks++;
+        xp += taskXP(txt);
+        subjDone[s] = (subjDone[s] || 0) + 1;
+        if (/^🎯 MOCK|^AIMT|All India Mock/i.test(txt)) mocksDone++;
+      }
+    });
+  }
+  const marksCount = Object.keys(state.marks || {}).length;
+  let lvlIdx = 0;
+  for (let i = 0; i < RANKS.length; i++) if (xp >= RANKS[i][0]) lvlIdx = i;
+  const curMin = RANKS[lvlIdx][0], nextMin = RANKS[lvlIdx + 1] ? RANKS[lvlIdx + 1][0] : curMin + 2000;
+  const lvlPct = Math.min(100, Math.round(((xp - curMin) / (nextMin - curMin)) * 100));
+  const op = overallPct();
+  const rewards = [
+    { id: 'r_100', icon: '🥉', name: 'Century Club', desc: 'Complete 100 tasks', unlocked: doneTicks >= 100 },
+    { id: 'r_200', icon: '🥈', name: 'Double Century', desc: 'Complete 200 tasks', unlocked: doneTicks >= 200 },
+    { id: 'r_250', icon: '🥇', name: 'Quarter-K Grinder', desc: 'Complete 250 tasks', unlocked: doneTicks >= 250 },
+    { id: 'r_350', icon: '💎', name: '350 Elite', desc: 'Complete 350 tasks', unlocked: doneTicks >= 350 },
+    { id: 'r_day', icon: '🔥', name: 'Perfect Day', desc: 'Clear 100% of a study day (+50 XP bonus)', unlocked: fullDays >= 1 },
+    { id: 'r_quiz', icon: '🎯', name: 'Quiz Warrior', desc: 'Log 3+ quiz/test scores in tracker', unlocked: marksCount >= 3 },
+    { id: 'r_mock', icon: '⚔️', name: 'AIMT Brave', desc: 'Complete an AIMT / Full Mock', unlocked: mocksDone >= 1 },
+    { id: 'r_half', icon: '🏛️', name: 'Halfway to IISc', desc: 'Reach 50% overall planner progress', unlocked: op >= 50 }
+  ];
+  return { xp, level: lvlIdx + 1, rank: RANKS[lvlIdx][1], nextMin, lvlPct, doneTicks, fullDays, rewards };
+}
+function updateXpHud() {
+  const s = computeGameStats();
+  window._lastGameStats = s;
+  const l = document.getElementById('xp-lvl'), f = document.getElementById('xp-fill'), v = document.getElementById('xp-val');
+  if (l) l.textContent = `Lv ${s.level} · ${s.rank}`;
+  if (f) f.style.width = `${s.lvlPct}%`;
+  if (v) v.textContent = `${s.xp.toLocaleString()} XP` + (sessionCombo >= 2 ? ` · ${sessionCombo}×` : '');
+}
+function openRewardsModal() {
+  const s = computeGameStats();
+  const sum = document.getElementById('rewards-summary');
+  const list = document.getElementById('rewards-list');
+  const unlockedN = s.rewards.filter(r => r.unlocked).length;
+  sum.innerHTML = `<b>Lv ${s.level} — ${s.rank}</b> · <b>${s.xp.toLocaleString()} XP</b> (Next level at ${s.nextMin.toLocaleString()} XP) · <b>${unlockedN}/${s.rewards.length}</b> badges unlocked · Session combo: <b>${sessionCombo}×</b>`;
+  list.innerHTML = s.rewards.map(r => `
+    <div class="reward-tile ${r.unlocked ? 'unlocked' : ''}">
+      <div class="reward-icon">${r.unlocked ? r.icon : '🔒'}</div>
+      <div><div class="reward-name">${r.name}</div><div class="reward-desc">${r.desc}</div></div>
+    </div>
+  `).join('');
+  document.getElementById('rewards-modal').hidden = false;
+}
+function closeRewardsModal() { document.getElementById('rewards-modal').hidden = true; }
+
+// Lecture-wise concept recall bullets (grounded in annotated notes & GATE DA syllabus)
+const LESSON_RULES = [
+  [/SVM|Support Vector/i, ['Hard-margin minimizes ½‖w‖² s.t. yᵢ(wᵀxᵢ+b) ≥ 1; margin width = 2/‖w‖; only support vectors (yᵢ(wᵀxᵢ+b)=1) affect w.', 'Soft-margin slack ξᵢ: 0 outside margin, 0<ξᵢ<1 inside margin, ξᵢ=1 on boundary, ξᵢ>1 misclassified; larger C ⇒ narrower margin.']],
+  [/Logistic Regression|k-NN|Naive Bayes|Topic Test|Weekly Quiz/i, ['Logistic: σ(wᵀx+b), convex BCE loss; without regularization on separable data, ‖w‖ → ∞. k-NN: non-parametric, sensitive to scale & k.', 'Naive Bayes: conditional independence P(x|y)=∏P(xⱼ|y); Laplace smoothing avoids zero probabilities.']],
+  [/Row Space|Column Space|Null Space|Four Fundamental/i, ['Row space C(Aᵀ) ⊥ Null space N(A) in Rⁿ; Column space C(A) ⊥ Left null space N(Aᵀ) in Rᵐ.', 'dim C(A) = dim C(Aᵀ) = r; dim N(A) = n − r; dim N(Aᵀ) = m − r (Four Fundamental Subspaces).']],
+  [/AIMT|Mock/i, ['2-pass strategy: clear 1-mark & easy 2-mark questions in first 60 min; mark lengthy NAT/MSQs for pass 2.', 'Post-mock log: tag every mistake as Concept Gap, Silly/Calc Error, or Time Trap before next mock.']],
+  [/Aptitude|Percentage|Ratio|Verbal|Probability|Bayes|Random Variable|Distribution/i, ['Quant/Aptitude: check base value for % change; use ratio scaling & option elimination.', 'Probability: P(A|B)=P(B|A)P(A)/P(B); E[X+Y]=E[X]+E[Y] always; Var(aX+b)=a²Var(X).']],
+  [/Bias[- ]Variance|Error Decomposition/i, ['Total error = Bias² + Variance + Irreducible Noise.', 'High complexity → low bias, high variance (overfit); regularization ↑ bias, ↓ variance.']],
+  [/Perceptron/i, ['Updates only on misclassified points: w ← w + y·x (converges iff linearly separable).', 'Mistake bound ≤ (R / γ)² where R = max‖x‖, γ = margin.']],
+  [/PCA with Geometric/i, ['Finds orthogonal unit directions maximizing projected variance: eigenvectors of S = XᵀX/(n−1).', 'Subspace trap: x̂ = ∑ bₖuₖ (uₖ ∈ Rᴺ) is still an N-dim vector in a K-dim subspace!']],
+  [/Reconstruction Error/i, ['Project z = u₁ᵀx, reconstruct x̂ = z·u₁; squared error ‖x − x̂‖² = sum of discarded eigenvalues.', 'PCA creates new linear combinations (NOT feature selection); flipping −u₁ changes nothing.']],
+  [/PCA Interpretations.*SVD/i, ['If X_centered = UΣVᵀ, columns of V are principal directions and λⱼ = σⱼ²/(n−1).', 'Explained variance ratio = λⱼ / ∑λₗ; total variance = trace(S).']],
+  [/Decision Tree.*Entropy/i, ['Entropy H = −∑ pₖ log₂ pₖ (max = log₂ K; 1 bit for 50-50 binary).', 'Info Gain = H(parent) − ∑ (nₘ/n)H(childₘ); biased toward high-cardinality features (Gain Ratio fixes).']],
+  [/Gini Impurity|Regression Trees/i, ['Gini = 1 − ∑ pₖ² (max = 1 − 1/K; 0.5 for 50-50 binary; 0 for pure).', 'Regression trees minimize weighted within-leaf SSE ∑(yᵢ − ȳₘ)² (never Gini/Entropy!).']],
+  [/K-means/i, ['Alternates (1) nearest-centroid assignment and (2) mean update; WCSS J = ∑‖xᵢ − μ_c(i)‖².', 'Non-increasing J + finite partitions guarantees finite-step local convergence; sensitive to outliers & scale.']],
+  [/Hierarchical Clustering/i, ['Single linkage (min) chains long clusters; Complete (max) & Average give compact balanced clusters.', 'Single/Complete/Average have NO dendrogram inversions; scaling changes distance matrix.']],
+  [/Feed Forward Neural|Neural Network/i, ['Layer pass: z⁽ˡ⁾ = W⁽ˡ⁾a⁽ˡ⁻¹⁾ + b⁽ˡ⁾, a⁽ˡ⁾ = g(z⁽ˡ⁾). Without nonlinearity, layers collapse to 1 linear map.', 'Param count: ∑ (n_in·n_out + n_out biases). Single perceptron cannot solve XOR (needs ≥2 hidden units).']],
+  [/Backpropagation/i, ['Sigmoid+BCE and Softmax+CE both give clean output delta δ⁽ᴸ⁾ = a⁽ᴸ⁾ − y.', 'Hidden delta: δ⁽ˡ⁾ = (W⁽ˡ⁺¹⁾ᵀ δ⁽ˡ⁺¹⁾) ⊙ g′(z⁽ˡ⁾); sum gradients where forward paths branch.']],
+  [/Linear Discriminant|LDA/i, ['Classifier LDA: Gaussian classes with shared Σ gives linear boundary δₖ(x) = xᵀΣ⁻¹μₖ − ½μₖᵀΣ⁻¹μₖ + log πₖ.', 'Fisher projection LDA maximizes (wᵀ S_B w)/(wᵀ S_W w); yields at most min(d, K−1) axes.']],
+  [/Change of Basis/i, ['Coordinate vector [v]_B satisfies P_B [v]_B = v; change-of-basis matrix P_{C←B} converts B-coords to C-coords.', 'Column vectors of new basis B form the matrix P_B (invertible since basis is linearly independent).']],
+  [/Linear Transformation|Matrix of LT/i, ['T(αu + βv) = αT(u) + βT(v); T(0) = 0 always. Matrix columns = [T(e₁) T(e₂) ... T(eₙ)] in target basis.', 'Rank-Nullity: dim(col(T)) + dim(null(T)) = dim(domain).']],
+  [/Similar Matrices|Diagonalisation/i, ['B = P⁻¹AP: same determinant, trace, rank, characteristic polynomial, and eigenvalues!', 'A is diagonalizable iff it has n linearly independent eigenvectors (all distinct eigenvalues ⇒ always diagonalizable).']],
+  [/Projection.*Gram/i, ['Gram-Schmidt turns independent vectors into orthonormal basis q₁, q₂, ... by subtracting projections.', 'QR decomposition A = QR: Q has orthonormal columns (QᵀQ = I), R is upper triangular.']],
+  [/SVD|Singular Value/i, ['Any A (m×n) = UΣVᵀ: U (m×m) = eigenvectors of AAᵀ, V (n×n) = eigenvectors of AᵀA, σᵢ = √λᵢ.', 'Rank-r SVD = ∑ᵢ₌₁..ʳ σᵢ uᵢ vᵢᵀ (best rank-k approximation by Eckart-Young theorem).']],
+  [/Projection Matrix|Orthogonal Decomposition/i, ['P = A(AᵀA)⁻¹Aᵀ projects onto col(A); Pᵀ = P and P² = P (eigenvalues only 0 or 1!).', 'Orthonormal columns Q ⇒ P = QQᵀ; residual (I − P)y is orthogonal to col(A).']],
+  [/Positive Definite|Partition|Block Matrix/i, ['A = Aᵀ is PD iff all xᵀAx > 0 (x≠0) ⇔ all eigenvalues > 0 ⇔ all leading principal minors > 0.', 'Block matrix multiplication works like scalar matrices when sub-block dimensions match.']],
+  [/Constrained Optimization|KKT|Lagrange/i, ['Equality: ∇f = λ∇g. Inequality (KKT): primal/dual feasibility + λᵢ ≥ 0 + complementary slackness λᵢgᵢ(x) = 0.', 'Active constraint has λᵢ > 0; inactive constraint (gᵢ < 0) forces λᵢ = 0.']],
+  [/Relational Model|Normal Form|FD|Functional Dep/i, ['Armstrong axioms (Reflexivity, Augmentation, Transitivity) + closure X⁺ to find candidate keys.', 'BCNF: every non-trivial FD X→Y has X as superkey (lossless always; dependency preservation not guaranteed).']],
+  [/SQL|Relational Algebra/i, ['Select (σ), Project (π), Join (⋈), Division (÷ = universal quantifier "for all").', 'SQL NULL: comparisons with NULL evaluate to UNKNOWN; COUNT(*) counts NULLs, COUNT(col) skips NULLs.']],
+  [/File Organization|Indexing|B\+ Tree/i, ['Primary/Clustered (sorted data, sparse index) vs Secondary (unsorted, dense index, more block I/O).', 'B+ Tree: internal nodes hold keys+block pointers only (higher fanout); leaves hold all data/record pointers + linked list.']],
+  [/Warehousing|OLTP|OLAP|Discretization/i, ['OLTP (normalized, current, frequent writes) vs OLAP (denormalized Star/Snowflake schema, historical reads).', 'Min-max scales to [0,1]; Z-score uses (x−μ)/σ.']],
+  [/Stack|Queue|Linked List|Tree|BST|Heap|Hash|Sort|Asymptotic|Quick Sort|Merge Sort/i, ['Master theorem / recursion tree for T(n); QuickSort avg O(n log n), worst O(n²), in-place.', 'BST inorder is sorted; Heapify is O(n), HeapSort is O(n log n) in-place; Open addressing load factor α < 1.']],
+  [/Propositional|First Order Logic|FOL/i, ['p → q ≡ ¬p ∨ q ≡ ¬q → ¬p (contrapositive). Resolution refutation: negate goal and derive empty clause.', 'FOL: ∀x ∃y P(x,y) ≠ ∃y ∀x P(x,y); watch quantifier scope & bound vs free variables.']],
+  [/Search|A\*|Minimax|Alpha Beta|Bayesian|Inference|Gibbs/i, ['A* f(n) = g(n) + h(n): admissible h ≤ h* guarantees optimal (tree); consistent h guarantees optimal (graph).', 'Alpha-Beta pruning prunes when α ≥ β; Gibbs sampling = MCMC sampling each var from full conditional.']]
+];
+function getLessonSummary(t) {
+  if (!t || /^(Day done|Buffer:|Fallback)/i.test(t)) return null;
+  for (const [rx, pts] of LESSON_RULES) if (rx.test(t)) return pts;
+  return null;
+}
+
+function getActiveQueue() {
+  const trackA = [], trackB = [], tests = [];
+  for (let i = 69; i < DAYS.length; i++) {
+    const d = DAYS[i];
+    if (!d) continue;
+    (d.morning || []).forEach((t, j) => {
+      const k = `m_${i}_${j}`;
+      if (isDone(k) || /^(Day done|Buffer:|Fallback)/i.test(t)) return;
+      if (/^🎯|^📝/.test(t)) tests.push({ k, i, t });
+      else trackA.push({ k, i, t });
+    });
+    (d.evening || []).forEach((t, j) => {
+      const k = `e_${i}_${j}`;
+      if (isDone(k) || /^(Day done|Buffer:|Fallback)/i.test(t)) return;
+      if (/^🎯|^📝/.test(t)) tests.push({ k, i, t });
+      else trackB.push({ k, i, t });
+    });
+  }
+  return { trackA, trackB, tests };
+}
+
+function renderQuestCard(label, list, extraCls = '') {
+  if (!list.length) return '';
+  const cur = list[0], upNext = list.slice(1, 3);
+  const sKey = TASK_SUBJ[cur.k] || getDay(cur.i).subject || 'rev', subj = SUBJECTS[sKey] || SUBJECTS.rev;
+  const xp = taskXP(cur.t), hrs = estHours(cur.t);
+  const recall = getLessonSummary(cur.t);
+  const links = findGoLinks(cur.t);
+  const startBtn = links && links.length ? `<a class="go-start-btn" href="${links[0].link}" target="_blank" rel="noopener">▶ ${esc(links[0].label || 'Start')}</a>` : '';
+  return `<div class="quest-card ${extraCls}">
+    <div>
+      <div class="quest-top">
+        <span class="quest-track">${label} · ${dayTag(cur.i)} (${formatDate(dayDate(cur.i))})</span>
+        <span class="quest-xp">+${xp} XP</span>
+      </div>
+      <div class="quest-title">${esc(cur.t)}</div>
+      <div class="quest-meta">
+        <span class="tag" style="background:${subj.bg};color:${subj.color}">${subj.icon} ${subj.name}</span>
+        <span>⏱ ~${fmtH(hrs)}</span>
+        ${isPracticeLecture(cur.t) ? '<span class="kind-chip kind-solve">⚡ Solve PDF · 1.5× stuck</span>' : ''}
+        ${startBtn}
+      </div>
+    </div>
+    ${recall ? `<div class="quest-recall"><div class="quest-recall-hdr">💡 Quick Concept Recall</div><ul>${recall.map(b => `<li>${b}</li>`).join('')}</ul></div>` : ''}
+    <div class="quest-actions">
+      ${editable() ? `<button class="quest-done-btn" onclick="toggleTask('${cur.k}')">✓ Complete Quest (+${xp} XP)</button>` : '<span class="quest-track">Read-only mode</span>'}
+      <button class="nav-btn" onclick="jumpToDay(${cur.i})" style="font-size:0.74rem;padding:4px 9px">Open ${dayTag(cur.i)}</button>
+    </div>
+    ${upNext.length ? `<div class="quest-upnext"><b>Up next:</b> ${upNext.map(u => esc(u.t.replace(/\s*\(~?[\dh m]+\)$/, ''))).join(' → ')}</div>` : ''}
+  </div>`;
+}
+
+function renderActiveQueue() {
+  const { trackA, trackB, tests } = getActiveQueue();
+  if (!trackA.length && !trackB.length && !tests.length) return '';
+  return `<section class="quest-board">
+    <div class="qb-head">
+      <h3>⚔️ Active Study Queue <span class="qb-sub">Ignore old dates — just clear the next quest in each track!</span></h3>
+      <span class="qb-sub">${trackA.length} Track A · ${trackB.length} Track B · ${tests.length} Tests left</span>
+    </div>
+    <div class="quest-grid">
+      ${renderQuestCard('🌅 Track A Queue', trackA)}
+      ${renderQuestCard('🌙 Track B Queue', trackB)}
+      ${renderQuestCard('🎯 Next Test / PYQ Quest', tests, 'quest-test')}
+    </div>
+  </section>`;
+}
+
 function renderTodaySpotlight() {
   const t = todayIndex();
   if (t === null) return '';
@@ -2949,6 +3225,7 @@ function renderMain() {
 
   const op = overallPct();
   html += renderHero();
+  html += renderActiveQueue();
   html += renderTodaySpotlight();
   html += renderHeatmap();
 
@@ -3048,6 +3325,7 @@ function renderMain() {
   justOpened = null;
   document.getElementById('obar-fill').style.width = op + '%';
   document.getElementById('opct').textContent = op + '%';
+  updateXpHud();
   if (!countedIntro && document.body.classList.contains('intro')) { countedIntro = true; countUp(main); }
   if (panelOpen) renderInsights(false);
 }
