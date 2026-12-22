@@ -568,36 +568,42 @@
   .main { max-width: 1200px; padding: 24px 24px 80px; }
 
   /* ── War Banner Hero ── */
-  .sheet, .today-page, .spotlight-card, .heat-wrap, .roadmap-wrap, .day-card, .modal, .side-panel { border-radius: 12px; border: 1px solid var(--rule); box-shadow: var(--shadow); }
+  .sheet, .today-page, .spotlight-card, .heat-wrap, .roadmap-wrap, .day-card, .modal, .side-panel { border-radius: 12px; border: 1px solid var(--rule); box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 220, 175, 0.06); }
   .today-page {
-    padding: 28px 32px 24px; overflow: hidden; position: relative;
+    padding: 30px 34px 26px; overflow: hidden; position: relative;
     border-top: 2px solid var(--done);
     background-color: var(--sheet);
     background-image:
-      linear-gradient(95deg, color-mix(in srgb, var(--sheet) 98%, #000) 0%, color-mix(in srgb, var(--sheet) 90%, var(--forest)) 48%, color-mix(in srgb, var(--sheet) 38%, transparent) 100%),
-      url('assets/mythic-horizon.svg');
-    background-repeat: no-repeat; background-position: center, right center; background-size: cover, min(68%, 740px) auto;
+      linear-gradient(98deg, rgba(15, 18, 16, 0.94) 0%, rgba(15, 18, 16, 0.80) 44%, rgba(15, 18, 16, 0.30) 76%, rgba(15, 18, 16, 0.14) 100%),
+      linear-gradient(180deg, transparent 58%, rgba(15, 18, 16, 0.86) 100%),
+      url('assets/war-banner.jpg');
+    background-repeat: no-repeat; background-position: center, center, right center; background-size: cover, cover, cover;
   }
   :root[data-theme="light"] .today-page {
     background-image:
-      linear-gradient(95deg, rgba(247,243,234,0.98) 0%, rgba(247,243,234,0.91) 50%, rgba(247,243,234,0.34) 100%),
-      url('assets/mythic-horizon.svg');
+      linear-gradient(98deg, rgba(247,243,234,0.97) 0%, rgba(247,243,234,0.88) 48%, rgba(247,243,234,0.36) 100%),
+      url('assets/war-banner.jpg');
+    background-size: cover, cover;
   }
   .tp-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  .tp-kicker { color: var(--done); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; font-size: 0.72rem; }
-  .tp-date { font-family: var(--font-display); font-size: clamp(1.85rem, 4vw, 2.85rem); font-weight: 800; letter-spacing: 0.01em; line-height: 1.15; margin-top: 4px; }
+  .tp-kicker { color: var(--done); text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; font-size: 0.72rem; display: flex; align-items: center; gap: 6px; }
+  .tp-date { font-family: var(--font-display); font-size: clamp(1.85rem, 4vw, 2.85rem); font-weight: 800; letter-spacing: 0.015em; line-height: 1.15; margin-top: 4px; text-shadow: 0 2px 18px rgba(0,0,0,0.6); }
   .tp-date .hl { background: linear-gradient(transparent 68%, rgba(230,126,53,0.32) 68%, rgba(230,126,53,0.32) 92%, transparent 92%); }
-  .tp-lede { margin-top: 10px; max-width: 64ch; color: var(--ink-2); }
+  .tp-lede { margin-top: 10px; max-width: 64ch; color: var(--ink-2); text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
   .tp-countdown {
-    min-width: 148px; padding: 12px 16px; border-radius: 10px;
-    border: 1px solid color-mix(in srgb, var(--done) 42%, var(--rule));
-    background: color-mix(in srgb, var(--paper) 75%, transparent);
-    backdrop-filter: blur(6px); text-align: center;
+    min-width: 152px; padding: 13px 18px; border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--done) 48%, var(--rule));
+    border-top: 2px solid var(--hl);
+    background: rgba(15, 18, 16, 0.76);
+    box-shadow: inset 0 1px 0 rgba(240, 161, 80, 0.22), 0 12px 26px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px); text-align: center;
   }
-  .tp-cd-num { font-family: var(--font-display); font-size: 2.1rem; font-weight: 800; line-height: 1; color: var(--hl); }
+  :root[data-theme="light"] .tp-countdown { background: rgba(247, 243, 234, 0.85); }
+  .tp-cd-num { font-family: var(--font-display); font-size: 2.15rem; font-weight: 800; line-height: 1; color: var(--hl); text-shadow: 0 0 18px rgba(230,126,53,0.35); }
   .tp-cd-lbl { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-2); margin-top: 4px; }
   .tp-cd-sub { font-size: 0.7rem; color: var(--ink-3); margin-top: 2px; }
-  .ledger { margin-top: 22px; border-color: var(--rule); }
+  .ledger { margin-top: 22px; border-color: rgba(255, 220, 175, 0.12); background: rgba(15, 18, 16, 0.42); backdrop-filter: blur(6px); border-radius: 9px; padding: 14px 16px; }
+  :root[data-theme="light"] .ledger { background: rgba(247, 243, 234, 0.72); border-color: var(--rule); }
   .ledger dt { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.68rem; }
   .ledger dd { color: var(--ink); font-size: 1.65rem; font-weight: 700; }
   .ledger .good { color: var(--forest-glow); }
@@ -609,7 +615,7 @@
     position: relative; overflow: hidden; margin-bottom: 20px; padding: 20px 22px;
     border-radius: 12px; border: 1.5px solid color-mix(in srgb, var(--done) 42%, var(--rule));
     background: linear-gradient(145deg, var(--sheet), color-mix(in srgb, var(--sheet) 86%, var(--forest)));
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 215, 170, 0.08);
   }
   .quest-board::before { content: ''; position: absolute; left: 0; top: 58px; bottom: 20px; width: 3px; background: linear-gradient(transparent, var(--done), var(--red), transparent); }
   .qb-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
@@ -618,16 +624,18 @@
   .quest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .quest-card {
     position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
-    padding: 16px 18px; border-radius: 10px; border: 1px solid var(--rule);
+    padding: 16px 18px; border-radius: 10px; border: 1px solid var(--rule); border-left: 3px solid color-mix(in srgb, var(--done) 65%, var(--rule));
     background: linear-gradient(155deg, var(--sheet-2), var(--sheet));
+    box-shadow: inset 0 1px 0 rgba(255, 220, 175, 0.05);
     transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
   }
-  .quest-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--done) 62%, var(--rule)); box-shadow: 0 10px 24px rgba(0,0,0,0.34); }
+  .quest-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--done) 65%, var(--rule)); box-shadow: 0 12px 26px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255, 220, 175, 0.1); }
   .quest-card::after { content: ''; position: absolute; top: 0; right: 0; width: 54px; height: 54px; background: linear-gradient(135deg, transparent 50%, rgba(230,126,53,0.06) 51%); pointer-events: none; }
   .quest-card.quest-test {
     grid-column: 1 / -1;
     border-color: color-mix(in srgb, var(--red) 48%, var(--rule));
-    background: linear-gradient(145deg, color-mix(in srgb, var(--red) 9%, var(--sheet-2)), var(--sheet));
+    border-left: 3px solid var(--red);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--red) 11%, var(--sheet-2)), var(--sheet));
   }
   .quest-card.quest-test .quest-track { color: var(--red); }
   .quest-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
