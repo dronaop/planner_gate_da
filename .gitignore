@@ -23,5 +23,32 @@ skills-lock.json
 # OS files
 .DS_Store
 
-# Downloaded lecture notes (kept local)
-notes/
+# Downloaded lecture notes (kept local); track only our compiled Hinglish study PDFs & builders
+notes/*
+!notes/README.md
+!notes/linear_algebra/
+notes/linear_algebra/*
+!notes/linear_algebra/GATE_DA_Linear_Algebra_Complete_Notes.pdf
+!notes/dsa/
+notes/dsa/*
+!notes/dsa/GATE_DA_DSA_Complete_Notes.pdf
+!notes/ai/
+notes/ai/*
+!notes/ai/GATE_DA_AI_Complete_Notes.pdf
+!notes/dbms/
+notes/dbms/*
+!notes/dbms/GATE_DA_DBMS_Complete_Notes.pdf
+!notes/calculus/
+notes/calculus/*
+!notes/calculus/GATE_DA_Calculus_Complete_Notes.pdf
+!notes/probability/
+notes/probability/*
+!notes/probability/GATE_DA_Probability_Complete_Notes.pdf
+!notes/ml/
+notes/ml/*
+!notes/ml/SVM_L22_to_L24B_Complete_Notes.pdf
+!notes/ml/GATE_DA_ML_Study_Set/
+notes/ml/GATE_DA_ML_Study_Set/*
+!notes/ml/GATE_DA_ML_Study_Set/build_*.py
+!notes/ml/GATE_DA_ML_Study_Set/07_Deep_Upgrade_Missing_Concepts_and_Cheat_Sheet.pdf
+!notes/ml/GATE_DA_ML_Study_Set/GATE_DA_ML_Complete_Study_Notes.pdf
